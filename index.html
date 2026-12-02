@@ -2,152 +2,380 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EQlize – Discover Yourself Better</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EQlize — CBT Mood &amp; Emotion Log</title>
   <style>
-    /* Reset and base styles */
-    *, *::before, *::after {
-      box-sizing: border-box;
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
     }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-      background-color: #f9fafb;
-      color: #333;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    a {
-      color: #3b82f6;
-      text-decoration: none;
-    }
-    a:hover,
-    a:focus {
-      text-decoration: underline;
-    }
-    h1, h2, h3 {
-      color: #111827;
-      margin-top: 0;
-    }
-
-    /* Container */
-    .container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-    header h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-    header p {
-      font-size: 1.125rem;
-      color: #6b7280;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Section styling */
-    section {
-      margin-bottom: 3rem;
-    }
-    section h2 {
-      font-size: 1.75rem;
-      border-bottom: 3px solid #3b82f6;
-      padding-bottom: 0.25rem;
-      margin-bottom: 1rem;
-    }
-    section p {
-      margin-bottom: 1rem;
-      font-size: 1rem;
-      color: #4b5563;
-    }
-    ul {
-      list-style-type: disc;
-      padding-left: 1.5rem;
-      color: #374151;
-    }
-    ul li {
-      margin-bottom: 0.5rem;
-      font-size: 1rem;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      color: #9ca3af;
-      font-size: 0.875rem;
-      margin: 4rem 0 2rem;
-    }
-    footer a {
-      font-weight: 500;
-      color: #3b82f6;
-      text-decoration: none;
-      margin-left: 0.5rem;
-    }
-    footer a:hover,
-    footer a:focus {
-      text-decoration: underline;
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2rem;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --card: #131926;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #222c3f;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
       }
     }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    select.lang-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 auto 24px;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>EQlize – Discover Yourself Better</h1>
-      <p>An emotion diary app designed to help users understand themselves and others, and manage emotions effectively.</p>
-    </header>
-
-    <main lang="en">
-      <section>
-        <h2>About EQlize</h2>
-        <p>EQlize is an emotion diary app designed to help users understand the reasons behind their actions, the motives of others, and learn how to manage their emotions effectively.</p>
-        <p>The EQlize app serves as an emotion diary that assists users in gaining deeper self-awareness, analyzing the causes of their behavior and the motivations of people around them, and mastering emotional regulation. It is a tool for self-reflection and emotional development.</p>
-      </section>
-
-      <section>
-        <h2>Key Features</h2>
-        <ul>
-          <li>Recording current emotions and situations with detailed analysis.</li>
-          <li>Tracking emotional states and behavioral patterns over time.</li>
-          <li>Supporting awareness and regulation of personal emotions.</li>
-          <li>Identifying motives behind one’s own and others’ actions.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Technology & Architecture</h2>
-        <p>The project architecture is built using modern iOS development technologies, specifically Swift and SwiftUI, ensuring a user-friendly and intuitive interface.</p>
-        <p>It employs the MVVM (Model-View-ViewModel) design pattern, which separates presentation logic from data, simplifying maintenance and feature expansion.</p>
-      </section>
-
-      <section>
-        <h2>Project Description</h2>
-        <p>EQlize is a personal assistant for emotional self-development that combines a diary with analytical tools.</p>
-        <p>The app targets users who seek better self-understanding and insight into others, aiming to improve emotional intelligence and enhance life quality through mindful emotion management.</p>
-      </section>
-    </main>
-
-    <footer>
-      &copy; 2024 EQlize.
-      <a href="legal.html" title="Privacy Policy">Privacy Policy</a>
-    </footer>
+    <nav>
+      <div class="logo">EQlize</div>
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="it">Italiano</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="tr">Türkçe</option>
+        <option value="ja">日本語</option>
+        <option value="ar">العربية</option>
+      </select>
+    </nav>
+    <main id="app"></main>
+    <footer id="footer"></footer>
   </div>
+
+  <script>
+    const T = {
+      en: {
+        dir: "ltr",
+        badge: "VERSION 2.0 • iOS, iPadOS & watchOS",
+        title: "Understand Your Emotions Deeper",
+        desc: "A thoughtful, science-informed emotion diary and on-device CBT companion. No cartoonish mascots, no ads, and complete privacy.",
+        cta: "Download on the App Store",
+        legal: "Privacy Policy & Terms",
+        cards: [
+          ["27 Nuanced Shades", "Log up to 2 simultaneous emotions across 9 core categories with tactile intensity sliders."],
+          ["On-Device CBT Assistant", "Offline sentiment dissonance detection and Socratic reframing prompts powered by Apple NaturalLanguage."],
+          ["4-Quadrant Mood Matrix", "Visualize Energy, Calm, Stress, and Burnout trends alongside #tag and @person trigger insights."],
+          ["Apple Health & Watch", "Correlate emotions with sleep, steps, heart rate, and HRV. Log moods and breathe directly from Apple Watch."],
+          ["Therapist PDF Reports", "Export structured multi-page A4 clinical summaries with charts and notes in one tap."],
+          ["Private by Architecture", "Stored locally in SwiftData and synced strictly via your personal Apple iCloud, with Face ID lock and Widgets."]
+        ],
+        support: "Support"
+      },
+      ru: {
+        dir: "ltr",
+        badge: "ВЕРСИЯ 2.0 • iOS, iPadOS и watchOS",
+        title: "Понимайте свои эмоции глубже",
+        desc: "Осознанный дневник эмоций и локальный КПТ-ассистент для взрослых. Без мультяшных персонажей, рекламы и передачи данных на чужие серверы.",
+        cta: "Скачать в App Store",
+        legal: "Конфиденциальность и Условия",
+        cards: [
+          ["27 оттенков чувств", "Фиксируйте до 2 эмоций сразу по 9 категориям с плавной настройкой интенсивности."],
+          ["Оффлайн КПТ-ассистент", "Локальная детекция диссонанса и сократические вопросы для рефрейминга на базе Apple NaturalLanguage."],
+          ["Матрица состояний", "Ресурс, Спокойствие, Напряжение и Выгорание по модели Расселла, плюс влияние #тегов и @людей."],
+          ["Apple Health и Watch", "Связь эмоций со сном, шагами, пульсом и ВСР. Быстрый лог и дыхание с Apple Watch."],
+          ["PDF-отчёт для психолога", "Аккуратный многостраничный отчёт A4 с графиками, триггерами и заметками в одно касание."],
+          ["Полная приватность", "Хранение в SwiftData и вашем личном iCloud, защита по Face ID / Touch ID и виджеты iOS."]
+        ],
+        support: "Поддержка"
+      },
+      de: {
+        dir: "ltr",
+        badge: "VERSION 2.0 • iOS, iPadOS & watchOS",
+        title: "Emotionen tiefer verstehen",
+        desc: "Ein seriöses Gefühlstagebuch mit Offline-KVT-Begleiter. Ohne Comic-Figuren, ohne Werbung und mit voller Privatsphäre.",
+        cta: "Im App Store laden",
+        legal: "Datenschutz & Bedingungen",
+        cards: [
+          ["27 Gefühlsnuancen", "Erfassen Sie bis zu 2 Emotionen gleichzeitig mit präzisen Intensitätsreglern."],
+          ["Offline-KVT-Assistent", "Lokale Dissonanzerkennung und sokratische Fragen über Apple NaturalLanguage."],
+          ["4-Quadranten-Matrix", "Energie, Ruhe, Stress und Erschöpfung sowie #Tag- und @Personen-Trigger im Blick."],
+          ["Apple Health & Watch", "Korrelation mit Schlaf, Schritten, Puls und HRV sowie Schnellerfassung auf der Apple Watch."],
+          ["PDF-Bericht für Therapeuten", "Strukturierte A4-Monatsauswertung mit Diagrammen und Notizen auf einen Tipp."],
+          ["Privat nach Prinzip", "Lokale SwiftData-Speicherung, privates iCloud, Face ID-Schutz und iOS-Widgets."]
+        ],
+        support: "Support"
+      },
+      fr: {
+        dir: "ltr",
+        badge: "VERSION 2.0 • iOS, iPadOS & watchOS",
+        title: "Comprenez vos émotions en profondeur",
+        desc: "Un journal des émotions et assistant TCC hors ligne pensé pour la clarté mentale. Sans mascottes, sans publicité, 100 % privé.",
+        cta: "Télécharger dans l'App Store",
+        legal: "Confidentialité et Conditions",
+        cards: [
+          ["27 nuances d'émotions", "Enregistrez jusqu'à 2 émotions simultanées avec curseurs d'intensité précis."],
+          ["Assistant TCC hors ligne", "Détection de dissonance et questions socratiques locales via Apple NaturalLanguage."],
+          ["Matrice d'humeur 4D", "Énergie, Calme, Stress et Épuisement, avec analyse des déclencheurs #tags et @personnes."],
+          ["Apple Santé & Watch", "Reliez vos états au sommeil, aux pas, au rythme cardiaque et à la VFC depuis votre poignet."],
+          ["Rapport PDF thérapeute", "Exportez un bilan mensuel A4 structuré pour vos séances de suivi."],
+          ["Confidentialité totale", "Stockage SwiftData local, iCloud privé, verrouillage Face ID et widgets interactifs."]
+        ],
+        support: "Assistance"
+      },
+      es: {
+        dir: "ltr",
+        badge: "VERSIÓN 2.0 • iOS, iPadOS y watchOS",
+        title: "Comprende tus emociones a fondo",
+        desc: "Un diario emocional y asistente TCC local diseñado para adultos. Sin dibujos infantiles, sin anuncios y totalmente privado.",
+        cta: "Descargar en App Store",
+        legal: "Privacidad y Términos",
+        cards: [
+          ["27 matices emocionales", "Registra hasta 2 emociones simultáneas con controles precisos de intensidad."],
+          ["Asistente TCC offline", "Detección de disonancia y preguntas socráticas locales mediante Apple NaturalLanguage."],
+          ["Matriz de 4 cuadrantes", "Energía, Calma, Estrés y Agotamiento junto con análisis de #etiquetas y @personas."],
+          ["Apple Salud y Watch", "Correlaciona tu ánimo con sueño, pasos, pulso y VFC; registra y respira desde el reloj."],
+          ["Informe PDF para terapia", "Exporta un resumen mensual A4 con gráficos y notas en un toque."],
+          ["Privacidad garantizada", "Datos locales en SwiftData, iCloud privado, bloqueo con Face ID y widgets iOS."]
+        ],
+        support: "Soporte"
+      },
+      it: {
+        dir: "ltr",
+        badge: "VERSIONE 2.0 • iOS, iPadOS e watchOS",
+        title: "Comprendi le tue emozioni più a fondo",
+        desc: "Un diario emotivo e assistente TCC offline pensato per la consapevolezza. Nessuna mascotte, nessuna pubblicità, massima privacy.",
+        cta: "Scarica su App Store",
+        legal: "Privacy e Termini",
+        cards: [
+          ["27 sfumature emotive", "Registra fino a 2 emozioni insieme con cursori di intensità precisi."],
+          ["Assistente TCC offline", "Rilevamento della dissonanza e domande socratiche locali con Apple NaturalLanguage."],
+          ["Matrice a 4 quadranti", "Energia, Calma, Stress ed Esaurimento con analisi dei trigger #tag e @persone."],
+          ["Apple Salute e Watch", "Correla l'umore a sonno, passi, battito e HRV; registra e respira da Apple Watch."],
+          ["Report PDF clinico", "Esporta in un tocco un riepilogo A4 per le tue sedute di terapia."],
+          ["Privacy by design", "Dati locali in SwiftData, iCloud privato, blocco Face ID e widget interattivi."]
+        ],
+        support: "Supporto"
+      },
+      "pt-BR": {
+        dir: "ltr",
+        badge: "VERSÃO 2.0 • iOS, iPadOS e watchOS",
+        title: "Entenda suas emoções em profundidade",
+        desc: "Um diário emocional e companheiro de TCC offline feito para adultos. Sem mascotes infantis, sem anúncios e totalmente privado.",
+        cta: "Baixar na App Store",
+        legal: "Privacidade e Termos",
+        cards: [
+          ["27 nuances emocionais", "Registre até 2 emoções simultâneas com controles suaves de intensidade."],
+          ["Assistente TCC offline", "Detecção de dissonância e perguntas socráticas locais com Apple NaturalLanguage."],
+          ["Matriz em 4 quadrantes", "Energia, Calma, Estresse e Esgotamento com análise de #tags e @pessoas."],
+          ["Apple Saúde e Watch", "Correlacione emoções com sono, passos, batimentos e VFC direto do Apple Watch."],
+          ["Relatório PDF para terapia", "Exporte um resumo mensal em A4 com gráficos e notas em um toque."],
+          ["Privacidade total", "Armazenamento local em SwiftData, iCloud privado, Face ID e widgets no iOS."]
+        ],
+        support: "Suporte"
+      },
+      tr: {
+        dir: "ltr",
+        badge: "SÜRÜM 2.0 • iOS, iPadOS ve watchOS",
+        title: "Duygularınızı Daha Derinden Anlayın",
+        desc: "Yetişkinler için tasarlanmış, çevrimdışı BDT destekli ciddi bir duygu günlüğü. Reklam yok, çizgi karakter yok, tam gizlilik.",
+        cta: "App Store'dan İndir",
+        legal: "Gizlilik ve Koşullar",
+        cards: [
+          ["27 Duygu Tonu", "Aynı anda 2 duyguya kadar seçin ve yoğunluğu hassas kaydırıcılarla ayarlayın."],
+          ["Çevrimdışı BDT Asistanı", "Apple NaturalLanguage ile cihaz içinde çalışan duygu uyumu analizi ve Sokratik sorular."],
+          ["4 Kadranlı Duygu Matrisi", "Enerji, Sakinlik, Stres ve Tükenmişlik eğilimlerini #etiket ve @kişi analizleriyle izleyin."],
+          ["Apple Sağlık ve Watch", "Uyku, adım, nabız ve HRV ile duygu bağlarını görün; saatinizden kayıt ekleyin."],
+          ["Terapist PDF Raporu", "Terapi görüşmeleri için grafik ve notları içeren A4 PDF özetini tek dokunuşla oluşturun."],
+          ["Mimari Düzeyde Gizlilik", "Yerel SwiftData depolama, özel iCloud, Face ID kilidi ve iOS araç takımları."]
+        ],
+        support: "Destek"
+      },
+      ja: {
+        dir: "ltr",
+        badge: "バージョン 2.0 • iOS, iPadOS & watchOS",
+        title: "自分の感情をより深く理解する",
+        desc: "大人のためのオフラインCBT（認知行動療法）対応感情日記。広告や外部サーバー送信は一切なく、プライバシーを徹底保護します。",
+        cta: "App Storeでダウンロード",
+        legal: "プライバシーと利用規約",
+        cards: [
+          ["27の感情ニュアンス", "9つの基本感情から最大2つを選び、スライダーで強さを細かく記録。"],
+          ["端末内CBTアシスタント", "Apple NaturalLanguageによるオフラインの感情分析とソクラテス式質問。"],
+          ["4象限ムードマトリックス", "活力・穏やか・ストレス・消耗のバランスと#タグ・@人物の傾向を可視化。"],
+          ["Appleヘルスケア & Watch", "睡眠・歩数・心拍数・HRVとの相関分析。Apple Watchからの記録や呼吸にも対応。"],
+          ["セラピスト向けPDF", "グラフと記録をまとめたA4レポートをワンタップで書き出し。"],
+          ["徹底したプライバシー", "SwiftDataと個人のiCloudのみで保存。Face IDロックやウィジェットにも対応。"]
+        ],
+        support: "サポート"
+      },
+      ar: {
+        dir: "rtl",
+        badge: "الإصدار 2.0 • iOS وiPadOS وwatchOS",
+        title: "افهم مشاعرك بعمق أكبر",
+        desc: "يوميات للمشاعر ومساعد علاج معرفي سلوكي (CBT) يعمل دون اتصال، مصمم للبالغين بخصوصية كاملة ودون إعلانات.",
+        cta: "التحميل من App Store",
+        legal: "الخصوصية والشروط",
+        cards: [
+          ["27 درجة للمشاعر", "سجّل حتى شعورين معاً عبر 9 مشاعر أساسية مع ضبط دقيق للشدة."],
+          ["مساعد CBT دون اتصال", "اكتشاف التناقض العاطفي وطرح أسئلة سقراطية محلياً عبر Apple NaturalLanguage."],
+          ["مصفوفة المزاج الرباعية", "تتبع الطاقة والهدوء والتوتر والإرهاق مع تحليل الوسوم (#) والأشخاص (@)."],
+          ["Apple Health وWatch", "اربط مشاعرك بالنوم والخطوات ونبض القلب وHRV، وسجّل حالتك من الساعة."],
+          ["تقارير PDF للمعالج", "تصدير ملخص شهري احترافي بصيغة A4 مع الرسوم البيانية والملاحظات."],
+          ["خصوصية متكاملة", "تخزين محلي في SwiftData ومزامنة عبر iCloud الشخصي وقفل Face ID وودجات iOS."]
+        ],
+        support: "الدعم"
+      }
+    };
+
+    function render(lang) {
+      const d = T[lang] || T.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById("lang-select").value = lang;
+      document.getElementById("app").innerHTML = `
+        <section class="hero">
+          <span class="badge">${d.badge}</span>
+          <h1>${d.title}</h1>
+          <p>${d.desc}</p>
+          <div class="actions">
+            <a class="btn-primary" href="https://apps.apple.com/us/app/eqlize/id6761419613" target="_blank" rel="noopener noreferrer">${d.cta}</a>
+            <a class="btn-secondary" href="legal.html?lang=${lang}">${d.legal}</a>
+          </div>
+        </section>
+        <section class="grid">
+          ${d.cards.map(([t, b]) => `<div class="card"><h3>${t}</h3><p>${b}</p></div>`).join("")}
+        </section>
+      `;
+      document.getElementById("footer").innerHTML = `
+        &copy; 2026 EQlize &bull; Artem Apokin &bull;
+        <a href="mailto:aapokin@icloud.com">${d.support}</a> &bull;
+        <a href="legal.html?lang=${lang}">${d.legal}</a>
+      `;
+    }
+
+    function detectLang() {
+      const q = new URLSearchParams(location.search).get("lang");
+      if (q && T[q]) return q;
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("pt")) return "pt-BR";
+      const base = nav.split("-")[0];
+      return T[base] ? base : "en";
+    }
+
+    document.getElementById("lang-select").addEventListener("change", e => render(e.target.value));
+    render(detectLang());
+  </script>
 </body>
 </html>
